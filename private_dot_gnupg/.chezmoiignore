@@ -1,0 +1,4 @@
+{{- /* pinentry-mac exists only on macOS; leave gpg-agent.conf alone elsewhere. */ -}}
+{{- if ne .chezmoi.os "darwin" }}
+gpg-agent.conf
+{{- end }}
