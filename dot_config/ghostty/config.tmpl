@@ -524,32 +524,22 @@ font-thicken = true
 #   - macOS: titlebar tabs style is not updated when switching themes.
 #
 # Default: (empty)
-# macOS uses the colors of the iTerm2 profile, set individually below.
+# macOS follows the system appearance, with the colors of two iTerm2 profiles (see
+# the themes directory next to this file). Colors set directly in this file, or in
+# `local`, override both themes.
 {{- if eq .chezmoi.os "darwin" }}
-#theme =
+theme = light:My Profile,dark:Black and White
 {{- else }}
 theme = Catppuccin Mocha
 {{- end }}
 
 # Background color for the window.
 # Specified as either hex (`#RRGGBB` or `RRGGBB`) or a named X11 color.
-#
-# Default: #282c34
-{{- if eq .chezmoi.os "darwin" }}
-background = #ffffd5
-{{- else }}
 #background = #282c34
-{{- end }}
 
 # Foreground color for the window.
 # Specified as either hex (`#RRGGBB` or `RRGGBB`) or a named X11 color.
-#
-# Default: #ffffff
-{{- if eq .chezmoi.os "darwin" }}
-foreground = #000000
-{{- else }}
 #foreground = #ffffff
-{{- end }}
 
 # Background image for the terminal.
 #
@@ -655,20 +645,9 @@ foreground = #000000
 # Since version 1.2.0, this can also be set to `cell-foreground` to match
 # the cell foreground color, or `cell-background` to match the cell
 # background color.
-#
-# Default: (empty)
-{{- if eq .chezmoi.os "darwin" }}
-selection-foreground = #000000
-{{- else }}
 #selection-foreground =
-{{- end }}
 
-# Default: (empty)
-{{- if eq .chezmoi.os "darwin" }}
-selection-background = #b5d5ff
-{{- else }}
 #selection-background =
-{{- end }}
 # Whether to clear selected text when typing. This defaults to `true`.
 # This is typical behavior for most terminal emulators as well as
 # text input fields. If you set this to `false`, then the selected text
@@ -1016,26 +995,6 @@ selection-word-chars = " \t!\"#$%&'()*,:;<=>?[]^`{|}│“”‘’«»–—…
 #palette = 254=#e4e4e4
 #palette = 255=#eeeeee
 
-# ANSI colors of the iTerm2 profile. Defaults are listed above.
-{{- if eq .chezmoi.os "darwin" }}
-palette = 0=#000000
-palette = 1=#bb0000
-palette = 2=#00bb00
-palette = 3=#bbbb00
-palette = 4=#0000bb
-palette = 5=#bb00bb
-palette = 6=#00bbbb
-palette = 7=#bbbbbb
-palette = 8=#555555
-palette = 9=#ff5555
-palette = 10=#55ff55
-palette = 11=#ffff55
-palette = 12=#5555ff
-palette = 13=#ff55ff
-palette = 14=#55ffff
-palette = 15=#ffffff
-{{- end }}
-
 # Whether to automatically generate the extended 256 color palette
 # (indices 16–255) from the base 16 ANSI colors.
 #
@@ -1091,13 +1050,7 @@ palette = 15=#ffffff
 #
 #   * `cell-background` - Match the cell background color.
 #     (Available since: 1.2.0)
-#
-# Default: (empty)
-{{- if eq .chezmoi.os "darwin" }}
-cursor-color = #ff9a9a
-{{- else }}
 #cursor-color =
-{{- end }}
 
 # The opacity level (opposite of transparency) of the cursor. A value of 1
 # is fully opaque and a value of 0 is fully transparent. A value less than 0
@@ -1152,13 +1105,7 @@ cursor-style-blink = true
 # Since version 1.2.0, this can also be set to `cell-foreground` to match
 # the cell foreground color, or `cell-background` to match the cell
 # background color.
-#
-# Default: (empty)
-{{- if eq .chezmoi.os "darwin" }}
-cursor-text = #ffffff
-{{- else }}
 #cursor-text =
-{{- end }}
 
 # Enables the ability to move the cursor at prompts by clicking on a
 # location in the prompt text.
@@ -4462,13 +4409,7 @@ gtk-single-instance = true
 # usage).
 #
 # Available since Ghostty 1.2.0.
-#
-# Default: (empty)
-{{- if eq .chezmoi.os "darwin" }}
-bold-color = #000000
-{{- else }}
 #bold-color =
-{{- end }}
 
 # The opacity level (opposite of transparency) of the faint text. A value of
 # 1 is fully opaque and a value of 0 is fully transparent. A value less than 0
