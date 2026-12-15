@@ -80,7 +80,11 @@
 # CLI.
 #
 # Default: (empty)
+{{- if eq .chezmoi.os "darwin" }}
+font-family = Menlo
+{{- else }}
 font-family = JetBrains Mono
+{{- end }}
 
 #font-family-bold =
 #font-family-italic =
@@ -177,7 +181,7 @@ font-family = JetBrains Mono
 #
 # Default: 13
 {{- if eq .chezmoi.os "darwin" }}
-font-size = 14
+font-size = 11
 {{- else if eq .chezmoi.os "linux" }}
 font-size = 11
 {{- end }}
@@ -251,7 +255,11 @@ font-size = 11
 # This is currently only supported on macOS.
 #
 # Default: false
+{{- if eq .chezmoi.os "darwin" }}
+font-thicken = false
+{{- else }}
 font-thicken = true
+{{- end }}
 
 # Strength of thickening when `font-thicken` is enabled.
 #
@@ -516,15 +524,32 @@ font-thicken = true
 #   - macOS: titlebar tabs style is not updated when switching themes.
 #
 # Default: (empty)
+# macOS uses the colors of the iTerm2 profile, set individually below.
+{{- if eq .chezmoi.os "darwin" }}
+#theme =
+{{- else }}
 theme = Catppuccin Mocha
+{{- end }}
 
 # Background color for the window.
 # Specified as either hex (`#RRGGBB` or `RRGGBB`) or a named X11 color.
+#
+# Default: #282c34
+{{- if eq .chezmoi.os "darwin" }}
+background = #ffffd5
+{{- else }}
 #background = #282c34
+{{- end }}
 
 # Foreground color for the window.
 # Specified as either hex (`#RRGGBB` or `RRGGBB`) or a named X11 color.
+#
+# Default: #ffffff
+{{- if eq .chezmoi.os "darwin" }}
+foreground = #000000
+{{- else }}
 #foreground = #ffffff
+{{- end }}
 
 # Background image for the terminal.
 #
@@ -630,9 +655,20 @@ theme = Catppuccin Mocha
 # Since version 1.2.0, this can also be set to `cell-foreground` to match
 # the cell foreground color, or `cell-background` to match the cell
 # background color.
+#
+# Default: (empty)
+{{- if eq .chezmoi.os "darwin" }}
+selection-foreground = #000000
+{{- else }}
 #selection-foreground =
+{{- end }}
 
+# Default: (empty)
+{{- if eq .chezmoi.os "darwin" }}
+selection-background = #b5d5ff
+{{- else }}
 #selection-background =
+{{- end }}
 # Whether to clear selected text when typing. This defaults to `true`.
 # This is typical behavior for most terminal emulators as well as
 # text input fields. If you set this to `false`, then the selected text
@@ -980,6 +1016,26 @@ selection-word-chars = " \t!\"#$%&'()*,:;<=>?[]^`{|}│“”‘’«»–—…
 #palette = 254=#e4e4e4
 #palette = 255=#eeeeee
 
+# ANSI colors of the iTerm2 profile. Defaults are listed above.
+{{- if eq .chezmoi.os "darwin" }}
+palette = 0=#000000
+palette = 1=#bb0000
+palette = 2=#00bb00
+palette = 3=#bbbb00
+palette = 4=#0000bb
+palette = 5=#bb00bb
+palette = 6=#00bbbb
+palette = 7=#bbbbbb
+palette = 8=#555555
+palette = 9=#ff5555
+palette = 10=#55ff55
+palette = 11=#ffff55
+palette = 12=#5555ff
+palette = 13=#ff55ff
+palette = 14=#55ffff
+palette = 15=#ffffff
+{{- end }}
+
 # Whether to automatically generate the extended 256 color palette
 # (indices 16–255) from the base 16 ANSI colors.
 #
@@ -1035,7 +1091,13 @@ selection-word-chars = " \t!\"#$%&'()*,:;<=>?[]^`{|}│“”‘’«»–—…
 #
 #   * `cell-background` - Match the cell background color.
 #     (Available since: 1.2.0)
+#
+# Default: (empty)
+{{- if eq .chezmoi.os "darwin" }}
+cursor-color = #ff9a9a
+{{- else }}
 #cursor-color =
+{{- end }}
 
 # The opacity level (opposite of transparency) of the cursor. A value of 1
 # is fully opaque and a value of 0 is fully transparent. A value less than 0
@@ -1090,7 +1152,13 @@ cursor-style-blink = true
 # Since version 1.2.0, this can also be set to `cell-foreground` to match
 # the cell foreground color, or `cell-background` to match the cell
 # background color.
+#
+# Default: (empty)
+{{- if eq .chezmoi.os "darwin" }}
+cursor-text = #ffffff
+{{- else }}
 #cursor-text =
+{{- end }}
 
 # Enables the ability to move the cursor at prompts by clicking on a
 # location in the prompt text.
@@ -1165,7 +1233,14 @@ cursor-style-blink = true
 #
 # This can be toggled at runtime using the `toggle_mouse_reporting` keybind
 # action.
+#
+# Off, so the mouse always selects text and never reaches vim, tmux, htop, etc.
+# Default: true
+{{- if eq .chezmoi.os "darwin" }}
+mouse-reporting = false
+{{- else }}
 #mouse-reporting = true
+{{- end }}
 
 # Multiplier for scrolling distance with the mouse wheel.
 #
@@ -1191,7 +1266,13 @@ cursor-style-blink = true
 # widgets to show through which isn't generally desirable.
 #
 # On macOS, changing this configuration requires restarting Ghostty completely.
+#
+# Default: 1
+{{- if eq .chezmoi.os "darwin" }}
+background-opacity = 0.95
+{{- else }}
 #background-opacity = 1
+{{- end }}
 
 # Applies background opacity to cells with an explicit background color
 # set.
@@ -1775,7 +1856,13 @@ scrollback-compression = true
 #   * `home` - The home directory of the executing user.
 #
 #   * `inherit` - The working directory of the launching process.
+#
+# Default: (empty)
+{{- if eq .chezmoi.os "darwin" }}
+working-directory = home
+{{- else }}
 #working-directory =
+{{- end }}
 
 # Key bindings. The format is `trigger=action`. Duplicate triggers will
 # overwrite previously set values. The list of actions is available in
@@ -2217,6 +2304,26 @@ scrollback-compression = true
 #keybind = alt+arrow_left=esc:b
 #keybind = alt+arrow_right=esc:f
 
+# Key bindings carried over from iTerm2.
+{{- if eq .chezmoi.os "darwin" }}
+# Default: text:\x01
+keybind = super+arrow_left=previous_tab
+# Default: text:\x05
+keybind = super+arrow_right=next_tab
+# Default: (unbound)
+keybind = super+shift+arrow_left=move_tab:-1
+# Default: (unbound)
+keybind = super+shift+arrow_right=move_tab:1
+# Default: jump_to_prompt:-1
+keybind = super+arrow_up=scroll_page_lines:-1
+# Default: jump_to_prompt:1
+keybind = super+arrow_down=scroll_page_lines:1
+# Default: adjust_selection:page_up
+keybind = shift+page_up=scroll_page_up
+# Default: adjust_selection:page_down
+keybind = shift+page_down=scroll_page_down
+{{- end }}
+
 # Remap modifier keys within Ghostty. This allows you to swap or reassign
 # modifier keys at the application level without affecting system-wide
 # settings.
@@ -2375,7 +2482,13 @@ window-padding-y = 6
 # If true, new windows will inherit the working directory of the
 # previously focused window. If no window was previously focused, the default
 # working directory will be used (the `working-directory` option).
+#
+# Default: true
+{{- if eq .chezmoi.os "darwin" }}
+window-inherit-working-directory = false
+{{- else }}
 #window-inherit-working-directory = true
+{{- end }}
 
 # If true, new tabs will inherit the working directory of the
 # previously focused tab. If no tab was previously focused, the default
@@ -2533,9 +2646,20 @@ window-decoration = true
 # `window-decoration`), then this will work as expected.
 #
 # Windows smaller than 10 wide by 4 high are not allowed.
+#
+# Default: 0
+{{- if eq .chezmoi.os "darwin" }}
+window-height = 25
+{{- else }}
 #window-height = 0
+{{- end }}
 
+# Default: 0
+{{- if eq .chezmoi.os "darwin" }}
+window-width = 80
+{{- else }}
 #window-width = 0
+{{- end }}
 # The starting window position. This position is in pixels and is relative
 # to the top-left corner of the primary monitor. Both values must be set to take
 # effect. If only one value is set, it is ignored.
@@ -2861,7 +2985,13 @@ copy-on-select = none
 #   * `ignore` - Do nothing, ignore the middle click.
 #
 # The default value is `primary-paste`.
+#
+# Default: primary-paste
+{{- if eq .chezmoi.os "darwin" }}
+middle-click-action = clipboard-paste
+{{- else }}
 #middle-click-action = primary-paste
+{{- end }}
 
 # The time in milliseconds between clicks to consider a click a repeat
 # (double, triple, etc.) or an entirely new single click. A value of zero will
@@ -2933,7 +3063,13 @@ confirm-close-surface = true
 # On Linux, if this is `true`, Ghostty can delay quitting fully until a
 # configurable amount of time has passed after the last window is closed.
 # See the documentation of `quit-after-last-window-closed-delay`.
+#
+# Default: false
+{{- if eq .chezmoi.os "darwin" }}
+quit-after-last-window-closed = true
+{{- else }}
 #quit-after-last-window-closed = false
+{{- end }}
 
 # Controls how long Ghostty will stay running after the last open surface has
 # been closed. This only has an effect if `quit-after-last-window-closed` is
@@ -3278,7 +3414,14 @@ shell-integration = bash
 # when both `ssh-env` and `ssh-terminfo` are enabled, Ghostty will install its
 # terminfo on remote hosts and use `xterm-ghostty` as TERM, falling back to
 # `xterm-256color` with environment variables if terminfo installation fails.
+#
+# Features not listed keep their default.
+# Default: cursor,no-sudo,title,no-ssh-env,no-ssh-terminfo,path
+{{- if eq .chezmoi.os "darwin" }}
+shell-integration-features = no-cursor,ssh-env
+{{- else }}
 #shell-integration-features = cursor,no-sudo,title,no-ssh-env,no-ssh-terminfo,path
+{{- end }}
 
 # Custom entries into the command palette.
 #
@@ -3920,7 +4063,7 @@ macos-titlebar-style = transparent
 #
 # Default: (empty)
 {{- if eq .chezmoi.os "darwin" }}
-macos-option-as-alt = true
+macos-option-as-alt = left
 {{- else }}
 #macos-option-as-alt =
 {{- end }}
@@ -4319,7 +4462,13 @@ gtk-single-instance = true
 # usage).
 #
 # Available since Ghostty 1.2.0.
+#
+# Default: (empty)
+{{- if eq .chezmoi.os "darwin" }}
+bold-color = #000000
+{{- else }}
 #bold-color =
+{{- end }}
 
 # The opacity level (opposite of transparency) of the faint text. A value of
 # 1 is fully opaque and a value of 0 is fully transparent. A value less than 0
